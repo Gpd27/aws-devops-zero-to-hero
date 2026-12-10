@@ -1,9 +1,14 @@
-
 #!/bin/bash
 set -e
 
-# Pull the Docker image from Docker Hub
-docker pull gpd27/simple-python-flask-app
+# Pull Docker image
+docker pull gpd27/simple-python-flask-app:latest
 
-# Run the Docker image as a container
-docker run -d -p 5000:5000 gpd27/simple-python-flask-app
+# Remove existing container if present
+docker rm -f flask-app || true
+
+# Run container
+docker run -d \
+  --name flask-app \
+  -p 5000:5000 \
+  gpd27/simple-python-flask-app:latest
