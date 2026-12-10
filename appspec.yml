@@ -2,7 +2,7 @@ version: 0.0
 os: linux
 
 permissions:
-  - object: scripts/
+  - object: day-14/scripts/
     pattern: "*.sh"
     mode: 0755
     owner: root
@@ -10,11 +10,11 @@ permissions:
 
 hooks:
   ApplicationStop:
-    - location: scripts/stop_container.sh
+    - location: day-14/scripts/stop_container.sh
       timeout: 300
       runas: root
 
   AfterInstall:
-    - location: scripts/start_container.sh
+    - location: day-14/scripts/start_container.sh
       timeout: 300
       runas: root
