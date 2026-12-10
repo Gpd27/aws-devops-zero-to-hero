@@ -3,10 +3,10 @@ os: linux
 
 hooks:
   ApplicationStop:
-    - location: scrips/stop_container.sh
+    - location: Scrips/stop_container.sh
       timeout: 300
       runas: root
   AfterInstall:
-    - location: scrips/start_container.sh
+    - location: Scrips/start_container.sh
       timeout: 300
       runas: root
